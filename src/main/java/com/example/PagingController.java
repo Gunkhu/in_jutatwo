@@ -10,7 +10,7 @@ import javafx.scene.control.TextField;
 public class PagingController {
 
     @FXML
-    private Label addressField;
+    private TextField addressField;
 
     @FXML
     private TextField birthField;
@@ -19,7 +19,7 @@ public class PagingController {
     private TextField birthPlaceField;
 
     @FXML
-    private Label cityField;
+    private TextField cityField;
 
     @FXML
     private TextField entryField;
@@ -54,19 +54,32 @@ public class PagingController {
         Employee emp = this.empList.get(index);
         idField.setText(String.valueOf(emp.getId()));
         nameField.setText(emp.getName());
+        motherNameField.setText(emp.getMotherName());
+        cityField.setText(emp.getCity());
+        addressField.setText(emp.getAddress());
+        premiumField.setText(String.valueOf(emp.getPremium()));
+        salaryField.setText(String.valueOf(emp.getSalary()));
+        entryField.setText(String.valueOf(emp.getEntry()));
+        birthField.setText(String.valueOf(emp.getBirth()));
+        birthPlaceField.setText(emp.getBirthPlace());
     }
 
 
     @FXML
     void onClickNextButton(ActionEvent event) {
-        actual++;
-        fillField(actual);
-    }
+        if(actual < empList.size()-1){
+            actual++;
+            fillField(actual);
+            }
+        }
 
     @FXML
     void onClickPreviousButton(ActionEvent event) {
-        actual--;
-        fillField(actual);
+        if(actual > 0){
+            actual--;
+            fillField(actual);
+        }
+        
     }
 
 }
